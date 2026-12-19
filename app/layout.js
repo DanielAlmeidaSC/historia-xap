@@ -1,18 +1,20 @@
-import { Archivo, Newsreader } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const display = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--f-display', display: 'swap' });
-const text = Newsreader({ subsets: ['latin'], variable: '--f-text', display: 'swap', style: ['normal', 'italic'] });
+const main = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--f-main', display: 'swap' });
 
 export const metadata = {
   title: { default: 'História.Xap', template: '%s | História.Xap' },
-  description: 'Artigos históricos diários: Segunda Guerra, escravidão no Brasil e muito mais.',
+  description: 'Um artigo histórico novo a cada dia: Segunda Guerra, escravidão no Brasil e muito mais.',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${text.variable}`}>
-      <body>{children}</body>
+    <html lang="pt-BR" className={main.variable}>
+      <body>
+        <div className="bg" aria-hidden="true"><i /><i /><i /></div>
+        {children}
+      </body>
     </html>
   );
 }

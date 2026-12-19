@@ -1,5 +1,5 @@
 'use client';
-import { useActionState, useState } from 'react';
+import { useActionState, useId, useState } from 'react';
 import { subscribe, login } from './actions';
 
 export function Photo({ src, alt = '', className = '' }) {
@@ -10,12 +10,13 @@ export function Photo({ src, alt = '', className = '' }) {
 }
 
 export function SubscribeForm() {
+  const id = useId();
   const [s, act, pending] = useActionState(subscribe, null);
   return (
     <form action={act} className="sub">
-      <label htmlFor="email">Receba um aviso a cada nova edição</label>
-      <div className="sub-row">
-        <input id="email" name="email" type="email" required placeholder="seu@email.com" autoComplete="email" />
+      <label htmlFor={id} className="sr">Seu e-mail para receber avisos de novas edições</label>
+      <div className="pill-form">
+        <input id={id} name="email" type="email" required placeholder="seu@email.com" autoComplete="email" />
         <button disabled={pending}>{pending ? 'Salvando…' : 'Avisar-me'}</button>
       </div>
       <p className={s?.ok ? 'ok' : 'err'} role="status">{s?.msg}</p>

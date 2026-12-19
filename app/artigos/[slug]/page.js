@@ -25,17 +25,26 @@ export default async function Artigo({ params }) {
   return (
     <>
       <div className="progress" aria-hidden="true" />
-      <header className="top"><Link href="/" className="logo">História<span>.Xap</span></Link><Link href="/" className="top-cta">Todos os artigos</Link></header>
+      <nav className="nav">
+        <Link href="/" className="logo">História<span>.Xap</span></Link>
+        <div className="nav-r"><Link href="/#artigos" className="btn sm ghost-btn">Todos os artigos</Link></div>
+      </nav>
       <article className="post">
         <div className="post-head">
-          <p className="era">{a.era} · {a.category}</p>
+          <span className="chip">{a.category} · {a.era}</span>
           <h1>{a.title}</h1>
-          <p className="lede">{a.subtitle}</p>
+          <p className="sub-h">{a.subtitle}</p>
         </div>
         <figure><Photo src={a.image_url} alt={a.title} className="post-img" /><figcaption>{a.image_credit}</figcaption></figure>
         <div className="prose"><Body text={a.body} /></div>
       </article>
-      <section className="avisos"><SubscribeForm /></section>
+      <section className="wrap">
+        <div className="cta">
+          <h2>Gostou? Receba a próxima</h2>
+          <p>Avisamos por e-mail quando uma nova edição sair.</p>
+          <SubscribeForm />
+        </div>
+      </section>
       <footer>© {new Date().getFullYear()} História.Xap</footer>
     </>
   );

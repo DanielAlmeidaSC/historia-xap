@@ -15,10 +15,10 @@ export default async function Admin({ searchParams }) {
 
   return (
     <main className="admin">
-      <header className="admin-top">
+      <nav className="nav">
         <Link href="/" className="logo">História<span>.Xap</span></Link>
-        <form action={logout}><button className="ghost">Sair</button></form>
-      </header>
+        <form action={logout}><button className="btn sm">Sair</button></form>
+      </nav>
       {(sp.salvo || sp.removido) && <p className="ok">{sp.salvo ? 'Artigo salvo.' : 'Artigo removido.'}</p>}
       <p className="stat"><b>{n}</b> {n === 1 ? 'leitor aguarda' : 'leitores aguardam'} aviso de novas edições.</p>
 
