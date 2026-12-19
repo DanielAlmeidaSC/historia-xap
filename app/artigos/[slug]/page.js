@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { Photo, SubscribeForm, ThemeToggle } from '../../components';
+import { renderMarkdown } from '@/lib/markdown';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,13 +11,6 @@ async function get(slug) { const q = await db(); return (await q`SELECT * FROM a
 export async function generateMetadata({ params }) {
   const a = await get((await params).slug);
   return a ? { title: a.title, description: a.subtitle, openGraph: { images: a.image_url ? [a.image_url] : [] } } : {};
-}
-
-function Body({ text }) {
-  return text.split(/\n\s*\n/).map((p, i) =>
-    p.startsWith('## ') ? <h2 key={i}>{p.slice(3)}</h2>
-    : p.startsWith('> ') ? <blockquote key={i}>{p.slice(2)}</blockquote>
-    : <p key={i}>{p}</p>);
 }
 
 export default async function Artigo({ params }) {
@@ -36,7 +30,7 @@ export default async function Artigo({ params }) {
           <p className="sub-h">{a.subtitle}</p>
         </div>
         <figure><Photo src={a.image_url} alt={a.title} className="post-img" /><figcaption>{a.image_credit}</figcaption></figure>
-        <div className="prose"><Body text={a.body} /></div>
+        <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(a.body) }} />
       </article>
       <section className="wrap">
         <div className="cta">

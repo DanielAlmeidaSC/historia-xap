@@ -58,6 +58,7 @@ export async function saveArticle(fd) {
   const id = fd.get('id');
   const f = (k) => String(fd.get(k) || '').trim();
   const a = { title: f('title'), subtitle: f('subtitle'), category: f('category'), era: f('era'), image_url: f('image_url'), image_credit: f('image_credit'), body: f('body') };
+  if (!a.title || !a.body || !a.category) redirect(id ? `/admin?id=${id}&erro=1` : '/admin?erro=1');
   const q = await db();
   if (id) {
     await q`UPDATE articles SET title=${a.title}, subtitle=${a.subtitle}, category=${a.category}, era=${a.era},
