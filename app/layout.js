@@ -8,6 +8,16 @@ export const metadata = {
   description: 'Um artigo histórico novo a cada dia: Segunda Guerra, escravidão no Brasil e muito mais.',
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4eee7' },
+    { media: '(prefers-color-scheme: dark)', color: '#1f1f22' },
+  ],
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR" className={main.variable} suppressHydrationWarning>
