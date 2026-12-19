@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
-import { Photo, SubscribeForm } from '../../components';
+import { Photo, SubscribeForm, ThemeToggle } from '../../components';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +27,7 @@ export default async function Artigo({ params }) {
       <div className="progress" aria-hidden="true" />
       <nav className="nav">
         <Link href="/" className="logo">História<span>.Xap</span></Link>
-        <div className="nav-r"><Link href="/#artigos" className="btn sm ghost-btn">Todos os artigos</Link></div>
+        <div className="nav-r"><Link href="/#artigos" className="btn sm ghost-btn">Todos os artigos</Link><ThemeToggle /></div>
       </nav>
       <article className="post">
         <div className="post-head">

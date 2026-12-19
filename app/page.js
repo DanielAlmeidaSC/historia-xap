@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { db } from '@/lib/db';
-import { Photo, SubscribeForm } from './components';
+import { Photo, SubscribeForm, ThemeToggle } from './components';
 
 export const dynamic = 'force-dynamic';
 const fmt = (d) => new Date(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -20,6 +20,7 @@ export default async function Home({ searchParams }) {
         <div className="nav-r">
           <a href="#artigos">Artigos</a>
           <a href="#avisos" className="btn sm">Receber avisos</a>
+          <ThemeToggle />
         </div>
       </nav>
 

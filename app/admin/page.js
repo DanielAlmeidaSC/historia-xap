@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { db } from '@/lib/db';
 import { saveArticle, deleteArticle, logout } from '../actions';
+import { ThemeToggle } from '../components';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Administração', robots: 'noindex' };
@@ -17,7 +18,7 @@ export default async function Admin({ searchParams }) {
     <main className="admin">
       <nav className="nav">
         <Link href="/" className="logo">História<span>.Xap</span></Link>
-        <form action={logout}><button className="btn sm">Sair</button></form>
+        <div className="nav-r"><ThemeToggle /><form action={logout}><button className="btn sm">Sair</button></form></div>
       </nav>
       {(sp.salvo || sp.removido) && <p className="ok">{sp.salvo ? 'Artigo salvo.' : 'Artigo removido.'}</p>}
       <p className="stat"><b>{n}</b> {n === 1 ? 'leitor aguarda' : 'leitores aguardam'} aviso de novas edições.</p>
