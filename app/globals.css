@@ -1,11 +1,11 @@
-:root{--bg:#f5f4fa;--ink:#16162a;--mute:#6b6b85;--line:rgba(22,22,42,.09);--a:#6c63ff;--b:#a78bfa;--c:#ffb4a2;--bad:#d1384a;--good:#1f8f55;
---glass:rgba(255,255,255,.62);--glass-b:rgba(255,255,255,.75);--surface:rgba(255,255,255,.72);--field:rgba(255,255,255,.92);
+:root{--bg:#f5f4fa;--ink:#16162a;--mute:#6b6b85;--line:#000;--a:#6c63ff;--b:#a78bfa;--c:#ffb4a2;--bad:#d1384a;--good:#1f8f55;
+--glass:rgba(255,255,255,.62);--glass-b:#000;--surface:rgba(255,255,255,.72);--field:rgba(255,255,255,.92);
 --chip-bg:rgba(108,99,255,.1);--chip-fg:#4d44d8;--prose:#2a2a42;--frame:#e8e6f5;--on-fg:#fff;
 --blob1:#cfcaff;--blob2:#ffdccf;--blob3:#c4e8ff;--blob-o:.6;
 --grad:linear-gradient(135deg,#6c63ff,#a78bfa);--shadow:0 20px 50px -20px rgba(80,70,200,.28);
 --font:var(--f-main),system-ui,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--bg:#1f1f22;--ink:#ececf1;--mute:#a0a0ab;--line:rgba(255,255,255,.1);--bad:#ff7a8a;--good:#5fd495;
---glass:rgba(52,52,58,.6);--glass-b:rgba(255,255,255,.09);--surface:rgba(255,255,255,.055);--field:rgba(255,255,255,.07);
+:root[data-theme=dark]{--bg:#1f1f22;--ink:#ececf1;--mute:#a0a0ab;--line:#000;--bad:#ff7a8a;--good:#5fd495;
+--glass:rgba(52,52,58,.6);--glass-b:#000;--surface:rgba(255,255,255,.055);--field:rgba(255,255,255,.07);
 --chip-bg:rgba(167,139,250,.16);--chip-fg:#c9bcff;--prose:#d3d3db;--frame:#2d2d32;--on-fg:#1f1f22;
 --blob1:#4b4580;--blob2:#6a4b46;--blob3:#2f4c5e;--blob-o:.38;
 --shadow:0 20px 50px -22px rgba(0,0,0,.65);color-scheme:dark}
@@ -143,3 +143,5 @@ blockquote{margin:2.4rem 0;padding:1.4rem 1.6rem;border-radius:24px;background:v
 :root[data-theme=dark] .theme .moon{display:none}
 :root[data-theme=dark] .photo{filter:saturate(.7) brightness(.92)}
 :root[data-theme=dark] .card:hover .photo,:root[data-theme=dark] .feature:hover .photo{filter:none}
+
+.feature,.cta,.frame,.post-img{border:1px solid var(--line)}
